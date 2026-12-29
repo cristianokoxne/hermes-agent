@@ -1,0 +1,4 @@
+browser:
+  cloud_provider: camofox
+  camofox:
+    managed_persistence: true

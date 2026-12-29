@@ -1,0 +1,71 @@
+services:
+  hermes:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    image: hermes-agent-deck:local
+    restart: unless-stopped
+    volumes:
+      - ./data/hermes:/opt/data
+    environment:
+      HERMES_UID: "10000"
+      HERMES_GID: "10000"
+      HERMES_DASHBOARD: "1"
+      HERMES_DASHBOARD_HOST: "0.0.0.0"
+      HERMES_DASHBOARD_PORT: "9119"
+      HERMES_DASHBOARD_PUBLIC_URL: https://${DOMAIN}/hermes
+      HERMES_DASHBOARD_BASIC_AUTH_USERNAME: ${HERMES_DASHBOARD_BASIC_AUTH_USERNAME}
+      HERMES_DASHBOARD_BASIC_AUTH_PASSWORD: ${HERMES_DASHBOARD_BASIC_AUTH_PASSWORD}
+      HERMES_DASHBOARD_BASIC_AUTH_SECRET: ${HERMES_DASHBOARD_BASIC_AUTH_SECRET}
+      CAMOFOX_URL: http://camofox:9377
+    command: ["gateway", "run"]
+    networks: [private]
+
+  camofox:
+    build:
+      context: ./.runtime/camofox-browser
+      dockerfile: Dockerfile
+    image: agent-deck-camofox:local
+    restart: unless-stopped
+    environment:
+      CAMOFOX_PORT: "9377"
+      ENABLE_VNC: "1"
+      VNC_BIND: "0.0.0.0"
+      VNC_RESOLUTION: "1440x900"
+      MAX_OLD_SPACE_SIZE: "512"
+    volumes:
+      - camofox_profiles:/root/.camofox
+      - agent_workspace:/workspace
+    security_opt:
+      - no-new-privileges:true
+    shm_size: 512mb
+    pids_limit: 512
+    networks: [private]
+
+  portal:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on: [hermes, camofox]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+      BROWSER_AUTH_USER: ${BROWSER_AUTH_USER}
+      BROWSER_AUTH_HASH: ${BROWSER_AUTH_HASH}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./portal:/srv:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [private]
+
+networks:
+  private:
+    driver: bridge
+
+volumes:
+  camofox_profiles:
+  agent_workspace:
+  caddy_data:
+  caddy_config:

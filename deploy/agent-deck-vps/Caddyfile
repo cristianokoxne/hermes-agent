@@ -1,0 +1,25 @@
+{$DOMAIN} {
+  encode zstd gzip
+
+  # The browser never has a public Docker port. This is its only ingress,
+  # protected independently from Hermes' own dashboard login.
+  @browser path /browser/*
+  basic_auth @browser {
+    {$BROWSER_AUTH_USER} {$BROWSER_AUTH_HASH}
+  }
+
+  handle_path /browser/* {
+    reverse_proxy camofox:6080
+  }
+
+  # Hermes supplies its own authenticated dashboard and chat UI.
+  handle_path /hermes/* {
+    reverse_proxy hermes:9119
+  }
+
+  handle {
+    root * /srv
+    try_files {path} /index.html
+    file_server
+  }
+}

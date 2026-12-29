@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hermes Agent Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <main class="deck">
+    <header><a class="brand" href="/">HERMES<span>//</span>DECK</a><div class="signal"><i></i>SISTEMA ONLINE</div><a class="open-chat" href="/hermes/chat" target="_blank">ABRIR CHAT ↗</a></header>
+    <aside>
+      <p class="eyebrow">AGENTES</p>
+      <button class="agent selected"><i></i><span><b>default</b><small>Hermes · VPS</small></span><em>LIVE</em></button>
+      <div class="divider"></div>
+      <p class="eyebrow">AMBIENTE ATIVO</p>
+      <div class="info"><span>navegador</span><b>CAMOFOX</b><span>persistência</span><b>ATIVA</b><span>visibilidade</span><b>NO VNC</b></div>
+      <p class="note">O navegador mora na VPS.<br/>Ele não tem acesso ao seu computador pessoal.</p>
+    </aside>
+    <section class="workbench">
+      <div class="intro"><div><p class="eyebrow">OPERAÇÃO / DEFAULT</p><h1>converse.<br/><i>observe.</i><br/>assuma.</h1></div><p>Uma central para conversar com o agente e abrir a sessão visual dele só quando precisar.</p></div>
+      <div class="panes">
+        <article class="pane"><div class="bar"><span>01</span><b>CONVERSA / HERMES</b><em>CHAT AO VIVO</em></div><iframe title="Chat Hermes" src="/hermes/chat"></iframe></article>
+        <article class="pane browser"><div class="bar"><span>02</span><b>NAVEGADOR / CAMOFOX</b><button id="reveal">VER NAVEGADOR ↗</button></div><div class="browser-gate" id="gate"><strong>O AGENTE ESTÁ PRONTO PARA NAVEGAR.</strong><p>Abra a sessão visual apenas quando quiser acompanhar ou assumir o controle.</p><button id="reveal-main">ABRIR NAVEGADOR</button></div><iframe id="browser" title="Navegador visual do agente"></iframe></article>
+      </div>
+    </section>
+    <footer><span>HTTPS · NAVEGADOR SEM PORTA PÚBLICA · VOLUME PERSISTENTE</span><a href="https://deerflow.tech" target="_blank" rel="noreferrer">Created By Deerflow</a></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

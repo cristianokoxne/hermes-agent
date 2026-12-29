@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hermes · Agent Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button class="add-agent" title="Novo agente (em breve)">+</button>
+        <label class="search"><span>⌕</span><input aria-label="Buscar agente" placeholder="Buscar agentes" /></label>
+        <div class="agent-list-heading"><span>SEUS AGENTES</span><b>1 ONLINE</b></div>
+        <nav class="agent-list" aria-label="Agentes">
+          <button class="agent-row selected" data-agent="default">
+            <span class="avatar coral">H</span>
+            <span class="agent-copy"><strong>Hermes</strong><small id="agent-summary">pronto para trabalhar</small></span>
+            <time id="agent-time">agora</time>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="browser-mini"><span class="status-dot" id="browser-dot"></span><span>Camofox</span><b id="browser-state">checando</b></div>
+          <p>1 agente · 1 navegador persistente</p>
+          <a href="https://deerflow.tech" target="_blank" rel="noreferrer">Created By Deerflow</a>
+        </div>
+      </aside>
+      <section class="conversation">
+        <header class="conversation-header">
+          <div class="agent-title"><span class="avatar coral">H</span><span><strong>Hermes</strong><small><i></i><span id="system-state">conectando</span></small></span></div>
+          <div class="header-actions">
+            <button class="text-button" id="refresh">Atualizar</button>
+            <div class="type-control">
+              <button class="type-button" id="toggle-type-menu" aria-expanded="false" aria-controls="type-menu"><span>Aa</span><b id="type-label">Manrope</b><i>⌄</i></button>
+              <div class="type-menu" id="type-menu" hidden>
+                <p>TIPOGRAFIA</p>
+                <button data-font="manrope"><strong>Manrope</strong><small>limpa e amigável</small><em>✓</em></button>
+                <button data-font="space-mono"><strong>Space Mono</strong><small>técnica e precisa</small><em>✓</em></button>
+                <button data-font="dm-mono"><strong>DM Mono</strong><small>compacta e discreta</small><em>✓</em></button>
+                <button data-font="fraunces"><strong>Fraunces</strong><small>editorial e humana</small><em>✓</em></button>
+              </div>
+            </div>
+            <button class="browser-button" id="open-browser"><span>▣</span> Abrir navegador <em id="viewer-status">offline</em></button>
+          </div>
+        </header>
+        <div class="chat-area">
+          <div class="chat-intro" id="chat-placeholder"><span class="intro-mark">✦</span><h1>O que vamos fazer?</h1><p>O Hermes está preparando sua sessão de trabalho.</p></div>
+          <iframe id="chat-frame" title="Conversa com Hermes" allow="clipboard-read; clipboard-write"></iframe>
+        </div>
+        <div class="workspace-strip"><span class="status-dot" id="dashboard-dot"></span><span id="dashboard-state">Dashboard iniciando</span><span>·</span><span>ambiente local protegido</span></div>
+      </section>
+    </main>
+    <section class="browser-overlay" id="browser-overlay" aria-hidden="true">
+      <button class="backdrop" id="close-browser" aria-label="Fechar navegador"></button>
+      <article class="browser-drawer" role="dialog" aria-modal="true" aria-labelledby="browser-title">
+        <header class="browser-header">
+          <div><span class="eyebrow">NAVEGADOR DO AGENTE</span><h2 id="browser-title">Camofox · Hermes</h2><p><i></i> mesmo navegador que o agente está usando</p></div>
+          <div class="drawer-actions"><button class="launch-external" id="popout-browser">Abrir em outra aba ↗</button><button class="close-button" id="close-browser-button" aria-label="Fechar">×</button></div>
+        </header>
+        <div class="browser-canvas"><div class="browser-loading" id="browser-placeholder"><span></span><p>Conectando ao navegador do agente</p></div><iframe id="browser-frame" title="Navegador Camofox do Hermes"></iframe></div>
+        <footer>Você pode assistir ou assumir o navegador. Os bots acessam o serviço somente pela rede interna.</footer>
+      </article>
+    </section>
+    <script src="./app.js"></script>
+  </body>
+</html>
